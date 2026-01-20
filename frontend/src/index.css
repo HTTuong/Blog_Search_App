@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+
+@layer base {
+    body {
+        @apply antialiased text-gray-900 bg-gray-50;
+    }
+
+    /* Dark mode support */
+    .dark body {
+        @apply bg-gray-900 text-gray-100;
+    }
+
+    .dark .bg-white {
+        @apply bg-gray-800;
+    }
+
+    .dark .text-gray-900 {
+        @apply text-gray-100;
+    }
+
+    .dark .text-gray-700 {
+        @apply text-gray-300;
+    }
+
+    .dark .text-gray-600 {
+        @apply text-gray-400;
+    }
+
+    .dark .border-gray-200 {
+        @apply border-gray-700;
+    }
+
+    .dark .bg-gray-50 {
+        @apply bg-gray-900;
+    }
+
+    .dark .shadow {
+        @apply shadow-gray-900/30;
+    }
+}
+
+@layer components {
+    .mark {
+        @apply bg-yellow-200 px-1 rounded;
+    }
+
+    .dark .mark {
+        @apply bg-yellow-900;
+    }
+
+    /* Line clamp utilities */
+    .line-clamp-1 {
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+    }
+
+    .line-clamp-2 {
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .line-clamp-3 {
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        @apply bg-gray-100;
+    }
+
+    .dark ::-webkit-scrollbar-track {
+        @apply bg-gray-800;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-gray-400 rounded;
+    }
+
+    .dark ::-webkit-scrollbar-thumb {
+        @apply bg-gray-600;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-gray-500;
+    }
+
+    .dark ::-webkit-scrollbar-thumb:hover {
+        @apply bg-gray-500;
+    }
+}
+
+/* Prose styles for article content */
+.prose {
+    color: #374151;
+}
+
+.prose p {
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+}
+
+.prose h1,
+.prose h2,
+.prose h3 {
+    color: #111827;
+    font-weight: 700;
+}
+
+.prose a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.prose a:hover {
+    text-decoration: underline;
+}
+
+.dark .prose {
+    color: #d1d5db;
+}
+
+.dark .prose h1,
+.dark .prose h2,
+.dark .prose h3 {
+    color: #f9fafb;
+}

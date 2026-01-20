@@ -1,0 +1,27 @@
+{
+    "compilerOptions": {
+        "target": "ES2020",
+        "module": "CommonJS",
+        "moduleResolution": "node",
+        "lib": ["ES2020"],
+        "outDir": "./dist",
+        "rootDir": "./src",
+        "strict": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "resolveJsonModule": true,
+        "baseUrl": "./src",
+        "paths": {
+            "~root/*": ["*"],
+            "~config/*": ["config/*"],
+            "~controllers/*": ["controllers/*"],
+            "~model/*": ["model/*"],
+            "~services/*": ["services/*"],
+            "~types/*": ["types/*"],
+            "~utils/*": ["utils/*"]
+        }
+    },
+    "include": ["src/**/*"],
+    "exclude": ["node_modules", "dist"]
+}

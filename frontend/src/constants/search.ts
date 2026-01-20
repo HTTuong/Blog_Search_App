@@ -1,0 +1,22 @@
+export const SEARCH_CONSTANTS = {
+    DEFAULT_PAGE: 1,
+    DEFAULT_LIMIT: 10,
+    MAX_RECENT_SEARCHES: 10,
+    MIN_QUERY_LENGTH_FOR_SUGGESTIONS: 2,
+    SEARCH_DEBOUNCE_MS: 500,
+    SUGGESTIONS_DEBOUNCE_MS: 300,
+    MAX_VISIBLE_PAGES: 5,
+}
+
+export const FILTER_SECTIONS = {
+    CATEGORY: 'category',
+    AUTHOR: 'author',
+    TAGS: 'tags',
+    OTHER: 'other',
+}
+
+export const RELEVANCE_SCORE_THRESHOLDS = {
+    HIGH: 8,
+    MEDIUM: 5,
+    LOW: 3,
+}

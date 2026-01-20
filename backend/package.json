@@ -1,0 +1,44 @@
+{
+  "name": "blog-search-backend",
+  "version": "1.0.0",
+  "description": "ElasticSearch-powered blog search API",
+  "main": "src/server.js",
+  "scripts": {
+    "build": "tsc",
+     "build:watch": "tsc --watch",
+    "start": "node -r tsconfig-paths/register dist/server.js",
+   "dev": "ts-node-dev -r tsconfig-paths/register src/server.ts",
+    "seed": "ts-node src/utils/seed.ts",
+    "recreate-index": "ts-node src/utils/recreateIndex.ts",
+    "reindex": "ts-node src/utils/reindex.ts",
+    "db:create": "ts-node src/utils/createTables.ts",
+    "test": "jest",
+    "force-sync": "ts-node src/utils/forceSync.ts"
+  },
+  "dependencies": {
+    "@elastic/elasticsearch": "^8.9.0",
+    "axios": "^1.13.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "express-rate-limit": "^6.10.0",
+    "pg": "^8.11.0",
+    "sequelize": "^6.32.0",
+    "winston": "^3.10.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/dotenv": "^6.1.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.0.9",
+    "@types/pg": "^8.16.0",
+    "@types/sequelize": "^4.28.20",
+    "@types/winston": "^2.4.4",
+    "@typescript-eslint/eslint-plugin": "^8.53.0",
+    "@typescript-eslint/parser": "^8.53.0",
+    "nodemon": "^2.0.22",
+    "ts-node-dev": "^2.0.0",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.9.3"
+  }
+}
