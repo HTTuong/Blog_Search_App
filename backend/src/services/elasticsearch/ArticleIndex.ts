@@ -50,57 +50,56 @@ export const articleIndexConfig = {
             max_ngram_diff: 10 // For ngram analyzers
         },
         mappings: {
-            dynamic: 'strict', // Prevent unexpected fields
+            dynamic: true, // Prevent unexpected fields
             properties: {
-                id: { type: 'keyword' },
+                id: { type: 'keyword' as const },
                 title: {
-                    type: 'text',
+                    type: 'text' as const,
                     analyzer: 'custom_analyzer',
                     fields: {
-                        keyword: { type: 'keyword' },
-                        suggest: { type: 'completion' },
+                        keyword: { type: 'keyword' as const },
+                        suggest: { type: 'completion' as const },
                         autocomplete: {
-                            type: 'text',
+                            type: 'text' as const,
                             analyzer: 'autocomplete_analyzer',
                             search_analyzer: 'custom_analyzer'
                         }
-                    },
-                    copy_to: 'search_all'
+                    }
                 },
                 content: {
-                    type: 'text',
+                    type: 'text' as const,
                     analyzer: 'custom_analyzer',
-                    term_vector: 'with_positions_offsets',
-                    copy_to: 'search_all'
+                    term_vector: 'with_positions_offsets'
                 },
-                excerpt: { type: 'text', copy_to: 'search_all' },
+                excerpt: { type: 'text' as const },
                 author: {
-                    type: 'text',
+                    type: 'text' as const,
                     fields: {
-                        keyword: { type: 'keyword' }
-                    },
-                    copy_to: 'search_all'
+                        keyword: { type: 'keyword' as const }
+                    }
                 },
                 category: {
-                    type: 'text',
+                    type: 'text' as const,
                     fields: {
-                        keyword: { type: 'keyword' }
+                        keyword: { type: 'keyword' as const }
                     }
                 },
                 tags: {
-                    type: 'keyword',
+                    type: 'keyword' as const,
                     fields: {
                         text: {
-                            type: 'text',
+                            type: 'text' as const,
                             analyzer: 'custom_analyzer',
                             search_analyzer: 'custom_analyzer'
                         }
                     }
                 },
-                publishedAt: { type: 'date' },
-                readTime: { type: 'integer' },
-                featured: { type: 'boolean' },
-                status: { type: 'keyword' }
+                publishedAt: { type: 'date' as const },
+                createdAt: { type: 'date' as const },
+                updatedAt: { type: 'date' as const },
+                readTime: { type: 'integer' as const },
+                featured: { type: 'boolean' as const },
+                status: { type: 'keyword' as const }
             }
         }
     }

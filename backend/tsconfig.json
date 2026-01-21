@@ -11,15 +11,15 @@
         "skipLibCheck": true,
         "forceConsistentCasingInFileNames": true,
         "resolveJsonModule": true,
-        "baseUrl": "./src",
+        "baseUrl": ".",
         "paths": {
             "~root/*": ["*"],
-            "~config/*": ["config/*"],
-            "~controllers/*": ["controllers/*"],
-            "~model/*": ["model/*"],
-            "~services/*": ["services/*"],
-            "~types/*": ["types/*"],
-            "~utils/*": ["utils/*"]
+            "~config/*": ["src/config/*"],
+            "~controllers/*": ["src/controllers/*"],
+            "~model/*": ["src/model/*"],
+            "~services/*": ["src/services/*"],
+            "~types/*": ["src/types/*"],
+            "~utils/*": ["src/utils/*"]
         }
     },
     "include": ["src/**/*"],

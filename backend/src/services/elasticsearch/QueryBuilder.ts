@@ -1,4 +1,4 @@
-import { SearchFilters } from '~types/index';
+import { SearchFilters } from '../../types/index';
 
 export class QueryBuilder {
     static buildSearchQuery(query: string, filters: SearchFilters = {}): any {
@@ -54,11 +54,7 @@ export class QueryBuilder {
                         {
                             multi_match: {
                                 query: searchQuery,
-                                fields: [
-                                    'title^4',
-                                    'content^2',
-                                    'search_all^1.5'
-                                ],
+                                fields: ['title^4', 'content^2'],
                                 type: 'phrase_prefix' as const,
                                 slop: 5,
                                 boost: isShortQuery ? 3 : 1
@@ -73,7 +69,6 @@ export class QueryBuilder {
                                     'tags.text^3.5',
                                     'content^2',
                                     'excerpt^1.5',
-                                    'search_all^1',
                                     'author^1',
                                     'category^1'
                                 ],
@@ -88,10 +83,7 @@ export class QueryBuilder {
                         {
                             multi_match: {
                                 query: searchQuery,
-                                fields: [
-                                    'title.autocomplete^1.5',
-                                    'search_all.autocomplete^1'
-                                ],
+                                fields: ['title.autocomplete^1.5'],
                                 type: 'phrase_prefix',
                                 boost: 1
                             }

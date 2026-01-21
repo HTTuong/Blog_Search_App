@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { Article, SimilarArticle, FilterOptions, SearchRequestParams } from '~types/index'
-import { SERVER_API_URL } from '~root/constants/api'
+import { SERVER_API_URL } from '~constants/api'
 
 const API_BASE = SERVER_API_URL
 

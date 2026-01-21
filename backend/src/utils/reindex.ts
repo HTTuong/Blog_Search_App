@@ -1,11 +1,11 @@
-import { elasticSearchService } from '~services/elasticsearch/SearchService';
-import Article from '~root/models/Article';
+import { elasticSearchService } from '../services/elasticsearch/SearchService';
+import Article from '../models/Article';
 
 async function reindexData() {
     try {
         console.log('🔄 Starting reindex process with new refactored code...');
 
-        // 1. First, check if we can connect to ElasticSearch
+        // Check connection to ElasticSearch
         const isHealthy = await elasticSearchService.healthCheck();
         if (!isHealthy) {
             console.error(
@@ -15,10 +15,10 @@ async function reindexData() {
         }
         console.log('✅ ElasticSearch connection healthy');
 
-        // 2. Get the IndexManager to recreate index
+        // Get the IndexManager to recreate index
         console.log('📋 Index will be auto-created by service initialization');
 
-        // 3. Get all published articles
+        // Get all published articles
         const articles = await Article.findAll({
             where: { status: 'published' }
         });

@@ -1,7 +1,7 @@
-import Article from '~root/models/Article';
-import elasticSearchService from '~services/elasticsearch/SearchService';
-import sequelize from '~config/database';
-import { ArticleAttributes } from '~types/index';
+import Article from './models/Article';
+import elasticSearchService from './services/elasticsearch/SearchService';
+import sequelize from './config/database';
+import { ArticleAttributes } from './types/index';
 
 const sampleArticles: Omit<
     ArticleAttributes,
@@ -635,22 +635,70 @@ async function seedDatabase(): Promise<void> {
         await sequelize.sync({ force: true });
         console.log('✅ Database synchronized');
 
+        console.log('🔄 Setting up Elasticsearch index...');
+        try {
+            const esClient =
+                (elasticSearchService as any).client ||
+                require('./config/elasticsearch').elasticsearchClient;
+
+            // Delete existing index if any
+            await esClient.indices.delete({
+                index: 'articles',
+                ignore_unavailable: true
+            });
+            console.log('🗑️ Cleaned up old index');
+
+            const {
+                articleIndexConfig
+            } = require('./services/elasticsearch/ArticleIndex');
+
+            // Create fresh index
+            await esClient.indices.create(articleIndexConfig);
+
+            // Wait for index to be ready
+            await new Promise((resolve) => setTimeout(resolve, 3000));
+        } catch (esError: any) {
+            console.error(
+                '⚠️ Elasticsearch setup error:',
+                esError?.message || esError
+            );
+        }
+
         // Create sample articles
         for (const articleData of sampleArticles) {
             const article = await Article.create({
                 ...articleData,
                 status: 'published' as const
             });
+
             await elasticSearchService.indexArticle(article);
             console.log(`✅ Created article: ${article.title}`);
         }
 
-        console.log('Database seeded successfully');
-        process.exit(0);
+        console.log('✅ Database seeded successfully');
     } catch (error) {
-        console.error('Error seeding database:', error);
-        process.exit(1);
+        console.error('❌ Error seeding database:', error);
+        throw error;
     }
 }
 
-seedDatabase();
+async function main() {
+    try {
+        await seedDatabase();
+    } catch (err) {
+        console.error('❌ Seed failed', err);
+        process.exitCode = 1;
+    } finally {
+        await sequelize.close();
+        await elasticSearchService.healthCheck();
+        console.log('🔒 DB connection closed');
+
+        try {
+            await (elasticSearchService as any).close?.();
+        } catch (_) {}
+
+        console.log('🚀 Seed job finished');
+    }
+}
+
+main();

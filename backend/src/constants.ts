@@ -1,4 +1,4 @@
-export const SERVER_PORT = Number(process.env.PORT || 8080);
+export const SERVER_PORT = process.env.PORT;
 export const FRONTEND_URL = process.env.FRONTEND_URL || '*';
 
 // Database

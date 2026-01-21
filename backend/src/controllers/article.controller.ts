@@ -1,7 +1,11 @@
 import { Request, Response } from 'express';
-import Article from '~root/models/Article';
-import elasticSearchService from '~services/elasticsearch/SearchService';
-import { ArticleAttributes, ApiResponse, PaginationParams } from '~types/index';
+import Article from '../models/Article';
+import elasticSearchService from '../services/elasticsearch/SearchService';
+import {
+    ArticleAttributes,
+    ApiResponse,
+    PaginationParams
+} from '../types/index';
 
 class ArticleController {
     async create(req: Request, res: Response): Promise<void> {

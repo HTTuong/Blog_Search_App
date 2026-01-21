@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import elasticSearchService from '~services/elasticsearch/SearchService';
-import { ApiResponse } from '~types/index';
+import elasticSearchService from '../services/elasticsearch/SearchService';
+import { ApiResponse } from '../types/index';
 
 class SearchController {
     async search(req: Request, res: Response): Promise<Response<ApiResponse>> {

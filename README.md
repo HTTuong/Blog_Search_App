@@ -2,8 +2,8 @@
 
 ## 🚀 Live Demo
 
-- Website: `Will be updated soon`
-- API: `Will be updated soon`
+- Website: `https://blog-search-frontend-468158303092.us-central1.run.app/`
+- API: `https://blog-search-backend-468158303092.us-central1.run.app/`
 
 ## 📋 What I Built
 
@@ -255,5 +255,5 @@ runnable and understandable.
 - **Frontend:** React, TypeScript, Tailwind CSS, Zustand, Axios, Vite
 - **Backend:** Node.js, Express, TypeScript.
 - **Database:** PostgreSQL as the reliable source of truth
-- **Search:** ElasticSearch 8.x as the dedicated search engine
-- **Deployment:** Google Cloud Run for serverless, auto-scaling hosting
+- **Search:** ElasticSearch 8.x as the dedicated search engine, Elastic Cloud
+- **Deployment:** Google Cloud Run, Cloud Build, Cloud SQL, Logs Explorer.

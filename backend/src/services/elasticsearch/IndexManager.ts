@@ -1,6 +1,6 @@
-import elasticsearchClient from '~config/elasticsearch';
-import { articleIndexConfig } from '~services/elasticsearch/ArticleIndex';
-import { INDEX_NAME } from '~root/constants';
+import elasticsearchClient from '../../config/elasticsearch';
+import { articleIndexConfig } from '../../services/elasticsearch/ArticleIndex';
+import { INDEX_NAME } from '../../constants';
 
 export class IndexManager {
     async setupIndex(): Promise<void> {

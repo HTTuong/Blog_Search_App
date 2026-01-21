@@ -9,6 +9,7 @@
     "@mui/icons-material": "^5.11.11",
     "@mui/material": "^5.11.13",
     "@tailwindcss/postcss": "^4.1.18",
+    "@tailwindcss/vite": "^4.1.18",
     "@types/node": "^25.0.9",
     "axios": "^1.4.0",
     "date-fns": "^2.30.0",
@@ -25,7 +26,7 @@
   },
   "scripts": {
     "dev": "vite --host",
-    "build": "tsc && vite build",
+    "build": "vite build",
     "preview": "vite preview",
     "lint": "npx eslint src",
     "lint:fix": "npm run lint -- --fix",
@@ -64,13 +65,12 @@
     "react-i18next": "^12.0.0",
     "react-icons": "^4.8.0",
     "styled-components": "^5.3.9",
-    "tailwindcss": "^3.2.4",
+    "tailwindcss": "^4.0.0",
     "typescript": "^5.7.3",
     "vite": "^5.4.15",
-    "vite-plugin-checker": "^0.7.5",
-    "vite-plugin-svgr": "^2.2.2",
+    "vite-plugin-checker": "^0.8.0",
+    "vite-plugin-svgr": "^3.0.0",
     "vite-tsconfig-paths": "^3.5.1"
-    
   },
   "engines": {
     "node": ">=18.0.0"

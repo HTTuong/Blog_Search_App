@@ -1,15 +1,15 @@
 import { estypes } from '@elastic/elasticsearch';
 import type { SearchTotalHits } from '@elastic/elasticsearch/lib/api/types';
-import Article from '~root/models/Article';
+import Article from '../../models/Article';
 import {
     SearchFilters,
     SearchResult,
     ElasticSearchDocument
-} from '~types/index';
-import elasticsearchClient from '~config/elasticsearch';
-import { IndexManager } from '~services/elasticsearch/IndexManager';
-import { QueryBuilder } from '~services/elasticsearch/QueryBuilder';
-import { INDEX_NAME } from '~root/constants';
+} from '../../types/index';
+import elasticsearchClient from '../../config/elasticsearch';
+import { IndexManager } from '../../services/elasticsearch/IndexManager';
+import { QueryBuilder } from '../../services/elasticsearch/QueryBuilder';
+import { INDEX_NAME } from '../../constants';
 
 export class ElasticSearchService {
     private indexManager: IndexManager;

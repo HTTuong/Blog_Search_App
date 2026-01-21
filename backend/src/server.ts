@@ -1,10 +1,10 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import { connectDatabase } from '~config/database';
-import { checkElasticsearchHealth } from '~config/elasticsearch';
+import { connectDatabase } from './config/database';
+import { checkElasticsearchHealth } from './config/elasticsearch';
 import { SERVER_PORT, FRONTEND_URL } from './constants';
-import routes from '~root/routes';
+import routes from './routes';
 
 dotenv.config();
 
@@ -94,8 +94,6 @@ async function startServer(): Promise<void> {
         // Start Express server
         app.listen(PORT, () => {
             console.log(`✅ Server running on port ${PORT}`);
-            console.log(`📊 Health check: http://localhost:${PORT}/health`);
-            console.log(`🔍 Search API: http://localhost:${PORT}/api/search`);
         });
     } catch (error) {
         console.error('❌ Failed to start server:', error);

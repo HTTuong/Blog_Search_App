@@ -4,7 +4,7 @@ import {
     ELASTICSEARCH_URL,
     ELASTICSEARCH_PASSWORD,
     ELASTICSEARCH_USERNAME
-} from '~root/constants';
+} from '../constants';
 dotenv.config();
 
 export const elasticsearchClient = new Client({
@@ -26,9 +26,5 @@ export const checkElasticsearchHealth = async (): Promise<boolean> => {
         return false;
     }
 };
-
-// checkElasticsearchHealth().catch(() => {
-//     console.warn('⚠️ ElasticSearch initial ping failed');
-// });
 
 export default elasticsearchClient;

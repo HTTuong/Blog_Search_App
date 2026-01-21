@@ -1,12 +1,11 @@
 import { DataTypes, Model, Optional } from 'sequelize';
-import sequelize from '~config/database';
-import { ArticleAttributes } from '~types/index';
+import sequelize from '../config/database';
+import { ArticleAttributes } from '../types/index';
 
-interface ArticleCreationAttributes
-    extends Optional<
-        ArticleAttributes,
-        'id' | 'excerpt' | 'createdAt' | 'updatedAt'
-    > {}
+interface ArticleCreationAttributes extends Optional<
+    ArticleAttributes,
+    'id' | 'excerpt' | 'createdAt' | 'updatedAt'
+> {}
 
 class Article
     extends Model<ArticleAttributes, ArticleCreationAttributes>

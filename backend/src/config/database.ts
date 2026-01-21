@@ -1,12 +1,6 @@
 import { Sequelize } from 'sequelize';
 import dotenv from 'dotenv';
-import {
-    DB_NAME,
-    DB_USER,
-    DB_PASSWORD,
-    DB_HOST,
-    DB_PORT
-} from '~root/constants';
+import { DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT } from '../constants';
 
 dotenv.config();
 

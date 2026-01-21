@@ -1,6 +1,6 @@
 import express from 'express';
-import articleController from '~controllers/article.controller';
-import searchController from '~controllers/search.controller';
+import articleController from '../controllers/article.controller';
+import searchController from '../controllers/search.controller';
 
 const router = express.Router();
 

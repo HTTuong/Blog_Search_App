@@ -2,18 +2,22 @@
   "name": "blog-search-backend",
   "version": "1.0.0",
   "description": "ElasticSearch-powered blog search API",
-  "main": "src/server.js",
+  "main": "dist/server.js",
+
   "scripts": {
     "build": "tsc",
-     "build:watch": "tsc --watch",
-    "start": "node -r tsconfig-paths/register dist/server.js",
-   "dev": "ts-node-dev -r tsconfig-paths/register src/server.ts",
-    "seed": "ts-node src/utils/seed.ts",
+    "build:watch": "tsc --watch",
+    "start": "node dist/server.js",
+    "dev": "ts-node-dev -r tsconfig-paths/register src/server.ts",
+    "seed": "ts-node src/seed.ts",
     "recreate-index": "ts-node src/utils/recreateIndex.ts",
     "reindex": "ts-node src/utils/reindex.ts",
     "db:create": "ts-node src/utils/createTables.ts",
     "test": "jest",
-    "force-sync": "ts-node src/utils/forceSync.ts"
+    "force-sync": "ts-node src/utils/forceSync.ts",
+    "sequelize": "sequelize",
+    "db:migrate": "sequelize db:migrate --env development",
+    "db:seed": "sequelize db:seed:all --env development"
   },
   "dependencies": {
     "@elastic/elasticsearch": "^8.9.0",
@@ -37,6 +41,7 @@
     "@typescript-eslint/eslint-plugin": "^8.53.0",
     "@typescript-eslint/parser": "^8.53.0",
     "nodemon": "^2.0.22",
+    "sequelize-cli": "^6.6.5",
     "ts-node-dev": "^2.0.0",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^5.9.3"
